@@ -3,149 +3,580 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171321">
-<title>Unbound</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050408">
+<title>RavenTalk ✦</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#171321;color:#f5efff;font-family:system-ui,sans-serif}
-header{padding:25px 20px;background:linear-gradient(135deg,#39234f,#171321)}
-h1{font-size:34px;margin:0;color:#d9a8ff}
-header p{color:#d2c4df;margin:5px 0}
-nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#211b2d;position:sticky;top:0}
-nav button{background:#382c49;color:white;border:0;padding:11px 15px;border-radius:20px;white-space:nowrap}
-nav button.active{background:#a65de0}
-main{padding:18px;max-width:700px;margin:auto}
-h2{color:#dfb7ff}
-.panel{background:#251e32;border:1px solid #49365d;border-radius:16px;padding:17px;margin:14px 0}
-button,.action{cursor:pointer}
-.primary{background:#a65de0;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:bold}
-input,textarea{width:100%;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #584568;background:#171321;color:white;font:inherit}
-textarea{min-height:90px}
-label{color:#d9c6e9;font-size:14px}
-.item{padding:14px;margin:10px 0;background:#30263e;border-radius:12px}
-.small{color:#bbaacb;font-size:13px}
-.hidden{display:none}
-footer{text-align:center;color:#9c8cae;padding:30px}
+
+:root{
+  --black:#050408;
+  --dark:#0a0710;
+  --plum:#160c20;
+  --purple:#291333;
+  --violet:#8050a8;
+  --silver:#d9cce5;
+  --text:#eee6f5;
+  --muted:#a99aaf;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Georgia,serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#24102e 0%,transparent 45%),
+    radial-gradient(ellipse at 10% 65%,#190d21 0%,transparent 40%),
+    linear-gradient(145deg,#030205,#0b0710 55%,#08050b);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 35% 75%,#d8c3f2 98%,transparent),
+    radial-gradient(1px 1px at 78% 22%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 91% 65%,#a77bd0 98%,transparent),
+    radial-gradient(1px 1px at 55% 42%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 23% 91%,#cbb2e7 98%,transparent),
+    radial-gradient(2px 2px at 68% 88%,#fff 98%,transparent);
+  background-size:220px 220px;
+  opacity:.7;
+  animation:stardust 7s ease-in-out infinite alternate;
+}
+
+body:after{
+  content:"✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  color:#c5a4df;
+  font-size:19px;
+  letter-spacing:35px;
+  line-height:115px;
+  overflow:hidden;
+  opacity:.15;
+  text-shadow:0 0 12px #b77bdf,0 0 25px #8d54bd;
+  animation:glimmer 5s ease-in-out infinite alternate;
+}
+
+@keyframes stardust{
+  from{opacity:.3}
+  to{opacity:.9}
+}
+
+@keyframes glimmer{
+  from{opacity:.08}
+  to{opacity:.28}
+}
+
+header,nav,main,footer{
+  position:relative;
+  z-index:1;
+}
+
+header{
+  text-align:center;
+  padding:48px 16px 35px;
+  background:linear-gradient(180deg,#100a17,#09060d);
+  border-bottom:1px solid #493451;
+  box-shadow:0 8px 35px #000;
+}
+
+header h1{
+  font-size:clamp(38px,9vw,58px);
+  letter-spacing:6px;
+  margin:0;
+  color:#e7d8ef;
+  text-shadow:0 0 5px #fff,0 0 15px #b58acb,0 0 35px #78449b;
+}
+
+header p{
+  color:#b9a6c4;
+  letter-spacing:3px;
+  font-size:12px;
+  margin-top:14px;
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:15px 8px;
+  background:#08060c;
+  border-bottom:1px solid #392741;
+}
+
+nav button{
+  background:linear-gradient(145deg,#17101d,#09070c);
+  color:#d5c5df;
+  border:1px solid #493451;
+  padding:11px 17px;
+  border-radius:22px;
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+nav button:hover,nav button.active{
+  color:white;
+  border-color:#b99acb;
+  background:linear-gradient(145deg,#382344,#170e20);
+  box-shadow:0 0 12px #9a69b5,inset 0 0 10px #784b8a;
+}
+
+main{
+  max-width:760px;
+  margin:auto;
+  padding:24px 16px;
+  min-height:60vh;
+}
+
+h2{
+  color:#e2ccef;
+  text-shadow:0 0 12px #9465a9;
+  letter-spacing:1px;
+}
+
+h3{
+  color:#d6bddf;
+  text-shadow:0 0 9px #774b8e;
+}
+
+.panel{
+  background:linear-gradient(145deg,rgba(22,14,29,.96),rgba(7,5,10,.98));
+  border:1px solid #493451;
+  border-radius:15px;
+  padding:20px;
+  margin:17px 0;
+  box-shadow:0 0 18px #000,0 0 12px #6d467b22,inset 0 0 20px #39234422;
+}
+
+.primary{
+  background:linear-gradient(135deg,#493052,#211329);
+  color:#f5eafa;
+  border:1px solid #a887bb;
+  border-radius:9px;
+  padding:12px 19px;
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 0 12px #815c963d;
+  transition:.3s;
+}
+
+.primary:hover{
+  box-shadow:0 0 20px #bd9bd6;
+  border-color:#e4d0f0;
+}
+
+input,textarea{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:8px 0 16px;
+  border-radius:8px;
+  border:1px solid #51405c;
+  background:#08060b;
+  color:white;
+  font:inherit;
+}
+
+input:focus,textarea:focus{
+  outline:none;
+  border-color:#b69acb;
+  box-shadow:0 0 12px #9564ae66;
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+label{
+  color:#cbb7d5;
+  font-size:14px;
+}
+
+.item{
+  background:linear-gradient(145deg,#1b1222,#09070c);
+  border:1px solid #493451;
+  border-radius:12px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 0 14px #000;
+  overflow-wrap:anywhere;
+}
+
+.item h3{margin-top:0}
+
+.item p{
+  color:#c5b7cc;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+
+.small{
+  font-size:13px;
+  color:#a99aaf;
+}
+
+.empty{
+  color:#a99aaf;
+  text-align:center;
+  padding:25px 10px;
+}
+
+.hidden{display:none!important}
+
+.welcome{
+  text-align:center;
+  padding:35px 20px;
+}
+
+.welcome .ornament{
+  color:#b995d0;
+  font-size:30px;
+  letter-spacing:12px;
+  text-shadow:0 0 15px #a46acb;
+}
+
+.welcome p{
+  color:#c1b1ca;
+  line-height:1.8;
+}
+
+.welcome h2{
+  font-size:27px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+
+.delete{
+  color:#d9bfdc;
+  background:#160d1c;
+  border:1px solid #684c70;
+  border-radius:8px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:35px 15px;
+  color:#a995b4;
+  letter-spacing:4px;
+  font-size:12px;
+}
+
+@media(max-width:480px){
+  header{padding:38px 12px 27px}
+  nav{gap:6px}
+  nav button{padding:10px 12px;font-size:13px}
+  .panel{padding:16px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>UNBOUND ✦</h1>
-<p>Your characters. Your worlds. Your stories.</p>
+  <h1>RAVENTALK</h1>
+  <p>YOUR CHARACTERS. YOUR WORLDS. YOUR STORIES.</p>
+  <div style="color:#b995d0;margin-top:15px;text-shadow:0 0 12px #b995d0">
+    ✧ · ˚ · ✦ · ˚ · ✧
+  </div>
 </header>
+
 <nav>
-<button class="active" onclick="show('home',this)">Home</button>
-<button onclick="show('characters',this)">Characters</button>
-<button onclick="show('worlds',this)">Worlds</button>
-<button onclick="show('create',this)">Create</button>
+  <button class="active" data-page="home">Home</button>
+  <button data-page="characters">Characters</button>
+  <button data-page="worlds">Worlds</button>
+  <button data-page="create">Create</button>
 </nav>
+
 <main>
+
 <section id="home">
-<h2>Welcome to Unbound</h2>
-<div class="panel">
-<h3>✨ Imagine anything.</h3>
-<p>Create original characters, build entire worlds, and bring your stories to life.</p>
-<button class="primary" onclick="show('create')">Start creating</button>
-</div>
-<div class="panel">
-<h3>Your creations</h3>
-<p id="count">0 characters · 0 worlds</p>
-<p class="small">Your creative universe starts here.</p>
-</div>
-<div class="panel">
-<h3>What is Unbound?</h3>
-<p>A place for imagination without limits. Build fantasy kingdoms, sci-fi universes, modern adventures, or wonderfully ridiculous places like Bananagat.</p>
-</div>
+  <div class="panel welcome">
+    <div class="ornament">✧ ✦ ✧</div>
+    <h2>Welcome to RavenTalk</h2>
+    <p>
+      A place where imagination has no limits.
+      Create unforgettable characters, build entire worlds,
+      and bring your stories to life.
+    </p>
+    <button class="primary" onclick="showPage('create')">
+      Begin Creating ✦
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>✧ Your Creative Universe</h3>
+    <p class="small">Your creations are saved in this browser on this device.</p>
+    <p id="homeCounts">Characters: 0 · Worlds: 0</p>
+  </div>
 </section>
 
 <section id="characters" class="hidden">
-<h2>Your characters</h2>
-<button class="primary" onclick="show('create')">＋ Create character</button>
-<div id="characterList"></div>
+  <h2>✧ Your Characters</h2>
+  <p class="small">The people, personalities, and stories you've created.</p>
+  <div id="characterList"></div>
 </section>
 
 <section id="worlds" class="hidden">
-<h2>Your worlds</h2>
-<button class="primary" onclick="show('create')">＋ Create world</button>
-<div id="worldList"></div>
+  <h2>✧ Your Worlds</h2>
+  <p class="small">Build places where your stories can unfold.</p>
+  <div id="worldList"></div>
 </section>
 
 <section id="create" class="hidden">
-<h2>Create something new</h2>
-<div class="panel">
-<h3>Character creator</h3>
-<label>Character name</label>
-<input id="cname" placeholder="Give your character a name">
-<label>Appearance</label>
-<textarea id="cappearance" placeholder="What do they look like?"></textarea>
-<label>Personality</label>
-<textarea id="cpersonality" placeholder="Describe their personality..."></textarea>
-<label>Backstory</label>
-<textarea id="cstory" placeholder="Where did they come from?"></textarea>
-<button class="primary" onclick="addCharacter()">Save character</button>
-</div>
-<div class="panel">
-<h3>World creator</h3>
-<label>World name</label>
-<input id="wname" placeholder="Name your world">
-<label>World description</label>
-<textarea id="wdescription" placeholder="Describe this world..."></textarea>
-<label>History and lore</label>
-<textarea id="wlore" placeholder="Its history, people, factions, and secrets..."></textarea>
-<button class="primary" onclick="addWorld()">Save world</button>
-</div>
-</section>
-</main>
-<footer>UNBOUND ✦ Create without limits.</footer>
-<script>
-let characters=JSON.parse(localStorage.getItem('unboundCharacters')||'[]');
-let worlds=JSON.parse(localStorage.getItem('unboundWorlds')||'[]');
+  <h2>✧ Create Something New</h2>
 
-function show(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[0].classList.remove('active');
-render();
+  <div class="panel">
+    <h3>Create a Character</h3>
+
+    <form id="characterForm">
+      <label for="characterName">Character name</label>
+      <input id="characterName" required placeholder="Enter a name">
+
+      <label for="characterAppearance">Appearance</label>
+      <textarea id="characterAppearance" placeholder="Describe their appearance..."></textarea>
+
+      <label for="characterPersonality">Personality</label>
+      <textarea id="characterPersonality" placeholder="Describe their personality..."></textarea>
+
+      <label for="characterBackstory">Backstory</label>
+      <textarea id="characterBackstory" placeholder="Tell their story..."></textarea>
+
+      <button class="primary" type="submit">Save Character ✦</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>Create a World</h3>
+
+    <form id="worldForm">
+      <label for="worldName">World name</label>
+      <input id="worldName" required placeholder="Name your world">
+
+      <label for="worldDescription">Description</label>
+      <textarea id="worldDescription" placeholder="What is this world like?"></textarea>
+
+      <label for="worldLore">History and lore</label>
+      <textarea id="worldLore" placeholder="Describe its history, people, places, and secrets..."></textarea>
+
+      <button class="primary" type="submit">Save World ✦</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  RAVENTALK ✦
+  <p>CREATE · IMAGINE · EXPLORE</p>
+</footer>
+
+<script>
+const CHARACTER_KEY = "unboundCharacters";
+const WORLD_KEY = "unboundWorlds";
+
+function loadData(key){
+  try{
+    const saved = localStorage.getItem(key);
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(error){
+    return [];
+  }
 }
-function addCharacter(){
-let name=document.getElementById('cname').value.trim();
-if(!name){alert('Give your character a name first!');return}
-characters.push({
-name,
-appearance:document.getElementById('cappearance').value,
-personality:document.getElementById('cpersonality').value,
-story:document.getElementById('cstory').value
+
+function saveData(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function showPage(page){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
+  const selected = document.getElementById(page);
+  if(selected) selected.classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  renderAll();
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
 });
-localStorage.setItem('unboundCharacters',JSON.stringify(characters));
-['cname','cappearance','cpersonality','cstory'].forEach(id=>document.getElementById(id).value='');
-alert('Character saved!');
-show('characters');
+
+function makeText(tag,value,className){
+  const element = document.createElement(tag);
+  if(className) element.className = className;
+  element.textContent = value || "";
+  return element;
 }
-function addWorld(){
-let name=document.getElementById('wname').value.trim();
-if(!name){alert('Give your world a name first!');return}
-worlds.push({
-name,
-description:document.getElementById('wdescription').value,
-lore:document.getElementById('wlore').value
+
+function addField(parent,label,value){
+  const line = document.createElement("p");
+  const heading = document.createElement("strong");
+  heading.textContent = label + ": ";
+  line.appendChild(heading);
+  line.appendChild(document.createTextNode(value || "Not added"));
+  parent.appendChild(line);
+}
+
+function renderCharacters(){
+  const list = document.getElementById("characterList");
+  list.replaceChildren();
+
+  const characters = loadData(CHARACTER_KEY);
+
+  if(!characters.length){
+    list.appendChild(makeText("div","Your characters will appear here. ✧","empty"));
+    return;
+  }
+
+  characters.forEach((character,index)=>{
+    const card = document.createElement("div");
+    card.className = "item";
+
+    card.appendChild(makeText("h3","✦ " + (character.name || "Unnamed Character")));
+    addField(card,"Appearance",character.appearance);
+    addField(card,"Personality",character.personality);
+    addField(card,"Backstory",character.backstory);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const remove = makeText("button","Delete Character","delete");
+    remove.type = "button";
+    remove.addEventListener("click",()=>{
+      if(confirm("Delete this character?")){
+        const updated = loadData(CHARACTER_KEY);
+        updated.splice(index,1);
+        saveData(CHARACTER_KEY,updated);
+        renderAll();
+      }
+    });
+
+    actions.appendChild(remove);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+function renderWorlds(){
+  const list = document.getElementById("worldList");
+  list.replaceChildren();
+
+  const worlds = loadData(WORLD_KEY);
+
+  if(!worlds.length){
+    list.appendChild(makeText("div","Your worlds will appear here. ✧","empty"));
+    return;
+  }
+
+  worlds.forEach((world,index)=>{
+    const card = document.createElement("div");
+    card.className = "item";
+
+    card.appendChild(makeText("h3","✦ " + (world.name || "Unnamed World")));
+    addField(card,"Description",world.description);
+    addField(card,"History and lore",world.lore);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const remove = makeText("button","Delete World","delete");
+    remove.type = "button";
+    remove.addEventListener("click",()=>{
+      if(confirm("Delete this world?")){
+        const updated = loadData(WORLD_KEY);
+        updated.splice(index,1);
+        saveData(WORLD_KEY,updated);
+        renderAll();
+      }
+    });
+
+    actions.appendChild(remove);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("characterForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const characters = loadData(CHARACTER_KEY);
+
+  characters.push({
+    name:document.getElementById("characterName").value.trim(),
+    appearance:document.getElementById("characterAppearance").value.trim(),
+    personality:document.getElementById("characterPersonality").value.trim(),
+    backstory:document.getElementById("characterBackstory").value.trim()
+  });
+
+  saveData(CHARACTER_KEY,characters);
+  event.target.reset();
+  alert("Your character has been saved! ✧");
+  showPage("characters");
 });
-localStorage.setItem('unboundWorlds',JSON.stringify(worlds));
-['wname','wdescription','wlore'].forEach(id=>document.getElementById(id).value='');
-alert('World saved!');
-show('worlds');
+
+document.getElementById("worldForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const worlds = loadData(WORLD_KEY);
+
+  worlds.push({
+    name:document.getElementById("worldName").value.trim(),
+    description:document.getElementById("worldDescription").value.trim(),
+    lore:document.getElementById("worldLore").value.trim()
+  });
+
+  saveData(WORLD_KEY,worlds);
+  event.target.reset();
+  alert("Your world has been saved! ✧");
+  showPage("worlds");
+});
+
+function renderAll(){
+  renderCharacters();
+  renderWorlds();
+
+  const characters = loadData(CHARACTER_KEY);
+  const worlds = loadData(WORLD_KEY);
+
+  document.getElementById("homeCounts").textContent =
+    "Characters: " + characters.length + " · Worlds: " + worlds.length;
 }
-function render(){
-document.getElementById('count').textContent=characters.length+' characters · '+worlds.length+' worlds';
-document.getElementById('characterList').innerHTML=characters.map(c=>`<div class="item"><h3>${escapeText(c.name)}</h3><p>${escapeText(c.personality)}</p><p class="small">${escapeText(c.appearance)}</p></div>`).join('')||'<p class="small">Your characters will appear here.</p>';
-document.getElementById('worldList').innerHTML=worlds.map(w=>`<div class="item"><h3>${escapeText(w.name)}</h3><p>${escapeText(w.description)}</p><p class="small">${escapeText(w.lore)}</p></div>`).join('')||'<p class="small">Your worlds will appear here.</p>';
-}
-function escapeText(s){
-return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-render();
+
+renderAll();
 </script>
+
 </body>
 </html>
