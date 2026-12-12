@@ -4,80 +4,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050408">
+<meta name="theme-color" content="#050308">
 <title>RavenTalk ✦</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
 
 :root{
-  --black:#050408;
-  --dark:#0a0710;
+  --black:#050308;
+  --dark:#09050e;
   --plum:#160c20;
   --purple:#291333;
-  --violet:#8050a8;
-  --silver:#d9cce5;
-  --text:#eee6f5;
-  --muted:#a99aaf;
+  --violet:#a477c4;
+  --silver:#e3d5eb;
+  --text:#f4edf8;
+  --muted:#c0afca;
+  --line:rgba(211,177,230,.35);
+}
+
+html{
+  min-height:100%;
+  background:var(--black);
+  scroll-behavior:smooth;
 }
 
 body{
   margin:0;
   min-height:100vh;
   color:var(--text);
-  font-family:Georgia,serif;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
   background:
-    radial-gradient(ellipse at 50% 0%,#24102e 0%,transparent 45%),
-    radial-gradient(ellipse at 10% 65%,#190d21 0%,transparent 40%),
-    linear-gradient(145deg,#030205,#0b0710 55%,#08050b);
-  background-attachment:fixed;
+    linear-gradient(rgba(5,3,8,.25),rgba(5,3,8,.35)),
+    url('raven-glitter.png') center center / cover fixed no-repeat;
+  background-color:var(--black);
   overflow-x:hidden;
-  position:relative;
 }
 
+/* Atmospheric purple glow */
 body:before{
   content:"";
   position:fixed;
   inset:0;
-  pointer-events:none;
   z-index:0;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 35% 75%,#d8c3f2 98%,transparent),
-    radial-gradient(1px 1px at 78% 22%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 91% 65%,#a77bd0 98%,transparent),
-    radial-gradient(1px 1px at 55% 42%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 23% 91%,#cbb2e7 98%,transparent),
-    radial-gradient(2px 2px at 68% 88%,#fff 98%,transparent);
-  background-size:220px 220px;
-  opacity:.7;
-  animation:stardust 7s ease-in-out infinite alternate;
-}
-
-body:after{
-  content:"✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧";
-  position:fixed;
-  inset:0;
   pointer-events:none;
-  z-index:0;
-  color:#c5a4df;
-  font-size:19px;
-  letter-spacing:35px;
-  line-height:115px;
-  overflow:hidden;
-  opacity:.15;
-  text-shadow:0 0 12px #b77bdf,0 0 25px #8d54bd;
-  animation:glimmer 5s ease-in-out infinite alternate;
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(151,91,190,.16),transparent 45%),
+    radial-gradient(ellipse at 85% 75%,rgba(190,150,220,.13),transparent 45%);
+  animation:glow 8s ease-in-out infinite alternate;
 }
 
-@keyframes stardust{
-  from{opacity:.3}
-  to{opacity:.9}
-}
-
-@keyframes glimmer{
-  from{opacity:.08}
-  to{opacity:.28}
+@keyframes glow{
+  from{opacity:.45}
+  to{opacity:1}
 }
 
 header,nav,main,footer{
@@ -87,217 +70,318 @@ header,nav,main,footer{
 
 header{
   text-align:center;
-  padding:48px 16px 35px;
-  background:linear-gradient(180deg,#100a17,#09060d);
-  border-bottom:1px solid #493451;
-  box-shadow:0 8px 35px #000;
+  padding:42px 16px 28px;
+  background:rgba(5,3,9,.30);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
 }
 
 header h1{
-  font-size:clamp(38px,9vw,58px);
-  letter-spacing:6px;
   margin:0;
-  color:#e7d8ef;
-  text-shadow:0 0 5px #fff,0 0 15px #b58acb,0 0 35px #78449b;
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(30px,7vw,54px);
+  font-weight:900;
+  letter-spacing:5px;
+  color:#f2e6fa;
+  text-shadow:
+    0 0 8px rgba(206,165,235,.8),
+    0 0 22px rgba(151,91,190,.6),
+    2px 3px 5px #000;
 }
 
 header p{
-  color:#b9a6c4;
-  letter-spacing:3px;
+  margin:12px 0 0;
+  color:#d8c5e4;
+  font-family:'Cinzel',serif;
   font-size:12px;
-  margin-top:14px;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
 
 nav{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:9px;
-  padding:15px 8px;
-  background:#08060c;
-  border-bottom:1px solid #392741;
+  gap:8px;
+  padding:15px 10px;
+  background:rgba(7,4,11,.42);
+  border-bottom:1px solid rgba(190,150,210,.22);
 }
 
 nav button{
-  background:linear-gradient(145deg,#17101d,#09070c);
-  color:#d5c5df;
-  border:1px solid #493451;
-  padding:11px 17px;
-  border-radius:22px;
-  font-family:inherit;
-  font-size:14px;
+  background:rgba(30,15,40,.55);
+  color:#e8d9f0;
+  border:1px solid rgba(190,150,210,.38);
+  border-radius:4px;
+  padding:10px 16px;
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  letter-spacing:1.5px;
   cursor:pointer;
-  transition:.3s;
+  transition:.25s;
 }
 
-nav button:hover,nav button.active{
+nav button:hover,
+nav button.active{
+  background:rgba(105,65,130,.48);
+  border-color:#d9b8ef;
   color:white;
-  border-color:#b99acb;
-  background:linear-gradient(145deg,#382344,#170e20);
-  box-shadow:0 0 12px #9a69b5,inset 0 0 10px #784b8a;
+  box-shadow:0 0 14px rgba(185,130,220,.35);
 }
 
 main{
-  max-width:760px;
+  width:min(100%,1050px);
   margin:auto;
-  padding:24px 16px;
-  min-height:60vh;
+  padding:25px 16px 55px;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+  animation:fadeIn .35s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2,h3{
+  font-family:'Cinzel Decorative',serif;
+  color:#ead9f4;
+  text-shadow:0 0 12px rgba(172,119,205,.35);
 }
 
 h2{
-  color:#e2ccef;
-  text-shadow:0 0 12px #9465a9;
-  letter-spacing:1px;
+  font-size:clamp(21px,4vw,29px);
+  letter-spacing:2px;
+  text-align:center;
+  margin:12px 0 24px;
 }
 
 h3{
-  color:#d6bddf;
-  text-shadow:0 0 9px #774b8e;
+  font-size:17px;
+  letter-spacing:1px;
+}
+
+p{
+  line-height:1.55;
 }
 
 .panel{
-  background:linear-gradient(145deg,rgba(22,14,29,.96),rgba(7,5,10,.98));
-  border:1px solid #493451;
-  border-radius:15px;
-  padding:20px;
-  margin:17px 0;
-  box-shadow:0 0 18px #000,0 0 12px #6d467b22,inset 0 0 20px #39234422;
-}
-
-.primary{
-  background:linear-gradient(135deg,#493052,#211329);
-  color:#f5eafa;
-  border:1px solid #a887bb;
-  border-radius:9px;
-  padding:12px 19px;
-  font-family:inherit;
-  font-size:15px;
-  cursor:pointer;
-  box-shadow:0 0 12px #815c963d;
-  transition:.3s;
-}
-
-.primary:hover{
-  box-shadow:0 0 20px #bd9bd6;
-  border-color:#e4d0f0;
-}
-
-input,textarea{
-  display:block;
-  width:100%;
-  padding:13px;
-  margin:8px 0 16px;
+  background:rgba(9,5,14,.48);
+  border:1px solid rgba(190,150,210,.28);
   border-radius:8px;
-  border:1px solid #51405c;
-  background:#08060b;
-  color:white;
-  font:inherit;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:
+    0 8px 28px rgba(0,0,0,.24),
+    inset 0 0 25px rgba(120,75,150,.06);
+  backdrop-filter:blur(5px);
 }
-
-input:focus,textarea:focus{
-  outline:none;
-  border-color:#b69acb;
-  box-shadow:0 0 12px #9564ae66;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-label{
-  color:#cbb7d5;
-  font-size:14px;
-}
-
-.item{
-  background:linear-gradient(145deg,#1b1222,#09070c);
-  border:1px solid #493451;
-  border-radius:12px;
-  padding:16px;
-  margin:12px 0;
-  box-shadow:0 0 14px #000;
-  overflow-wrap:anywhere;
-}
-
-.item h3{margin-top:0}
-
-.item p{
-  color:#c5b7cc;
-  line-height:1.5;
-  white-space:pre-wrap;
-}
-
-.small{
-  font-size:13px;
-  color:#a99aaf;
-}
-
-.empty{
-  color:#a99aaf;
-  text-align:center;
-  padding:25px 10px;
-}
-
-.hidden{display:none!important}
 
 .welcome{
   text-align:center;
-  padding:35px 20px;
-}
-
-.welcome .ornament{
-  color:#b995d0;
-  font-size:30px;
-  letter-spacing:12px;
-  text-shadow:0 0 15px #a46acb;
-}
-
-.welcome p{
-  color:#c1b1ca;
-  line-height:1.8;
+  padding:35px 22px;
 }
 
 .welcome h2{
-  font-size:27px;
+  font-size:clamp(23px,5vw,34px);
 }
 
-.actions{
+.welcome p{
+  max-width:650px;
+  margin:12px auto;
+  color:#e0d2e8;
+  font-size:20px;
+}
+
+.section-title{
+  text-align:center;
+  margin:28px 0 16px;
+}
+
+form{
   display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:15px;
+  flex-direction:column;
+  gap:13px;
 }
 
-.delete{
-  color:#d9bfdc;
-  background:#160d1c;
-  border:1px solid #684c70;
-  border-radius:8px;
+label{
+  display:block;
+  color:#e3d0ee;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:12px 13px;
+  color:#f8efff;
+  background:rgba(5,3,9,.72);
+  border:1px solid rgba(190,150,210,.38);
+  border-radius:5px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  outline:none;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#c49add;
+  box-shadow:0 0 10px rgba(175,120,210,.22);
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+input::placeholder,textarea::placeholder{
+  color:#95849e;
+}
+
+button.primary{
+  padding:12px 18px;
+  color:#fff;
+  background:linear-gradient(135deg,#482456,#24112f);
+  border:1px solid #bd91d3;
+  border-radius:5px;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button.primary:hover{
+  background:linear-gradient(135deg,#69417e,#351a45);
+  box-shadow:0 0 16px rgba(183,130,215,.35);
+}
+
+button.danger{
   padding:8px 12px;
+  color:#f0dce8;
+  background:rgba(90,20,45,.55);
+  border:1px solid rgba(210,120,160,.4);
+  border-radius:4px;
+  font-family:'Cinzel',serif;
+  font-size:10px;
   cursor:pointer;
 }
 
-footer{
-  text-align:center;
-  padding:35px 15px;
-  color:#a995b4;
-  letter-spacing:4px;
-  font-size:12px;
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
 }
 
-@media(max-width:480px){
-  header{padding:38px 12px 27px}
-  nav{gap:6px}
-  nav button{padding:10px 12px;font-size:13px}
-  .panel{padding:16px}
-}body {
-  background-image: url('raven-glitter.png');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-color: #08050d;
+.item{
+  padding:18px;
+  background:rgba(8,4,13,.58);
+  border:1px solid rgba(190,150,210,.3);
+  border-radius:7px;
+  box-shadow:0 6px 20px rgba(0,0,0,.2);
+  overflow-wrap:anywhere;
+}
+
+.item h3{
+  margin-top:0;
+  font-size:18px;
+}
+
+.item p{
+  color:#d5c6df;
+  white-space:pre-wrap;
+}
+
+.item-actions{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.empty{
+  text-align:center;
+  color:#c5b1d1;
+  padding:25px 10px;
+  font-style:italic;
+  font-size:19px;
+}
+
+.divider{
+  width:100%;
+  height:1px;
+  margin:25px 0;
+  background:linear-gradient(90deg,transparent,#a77bc0,transparent);
+}
+
+footer{
+  padding:25px 15px;
+  text-align:center;
+  color:#bba9c7;
+  background:rgba(5,3,9,.38);
+  border-top:1px solid rgba(190,150,210,.2);
+  font-family:'Cinzel',serif;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* Wallpaper controls */
+.wallpaper-preview{
+  width:100%;
+  max-height:260px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  border-radius:6px;
+  margin-top:12px;
+  display:none;
+}
+
+.small-note{
+  color:#bdaac9;
+  font-size:15px;
+  margin-top:5px;
+}
+
+@media(max-width:600px){
+  body{
+    background-attachment:scroll;
+  }
+
+  header{
+    padding:32px 12px 23px;
+  }
+
+  header h1{
+    letter-spacing:3px;
+  }
+
+  nav{
+    gap:6px;
+  }
+
+  nav button{
+    padding:9px 11px;
+    font-size:10px;
+  }
+
+  main{
+    padding:18px 12px 40px;
+  }
+
+  .panel{
+    padding:16px;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
@@ -305,92 +389,116 @@ footer{
 <body>
 
 <header>
-  <h1>RAVENTALK</h1>
-  <p>YOUR CHARACTERS. YOUR WORLDS. YOUR STORIES.</p>
-  <div style="color:#b995d0;margin-top:15px;text-shadow:0 0 12px #b995d0">
-    ✧ · ˚ · ✦ · ˚ · ✧
-  </div>
+  <h1>RavenTalk</h1>
+  <p>Your characters. Your worlds. Your stories.</p>
 </header>
 
 <nav>
-  <button class="active" data-page="home">Home</button>
-  <button data-page="characters">Characters</button>
-  <button data-page="worlds">Worlds</button>
-  <button data-page="create">Create</button>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('characters',this)">Characters</button>
+  <button onclick="showPage('worlds',this)">Worlds</button>
+  <button onclick="showPage('create',this)">Create</button>
 </nav>
 
 <main>
 
-<section id="home">
+<section id="home" class="page active">
   <div class="panel welcome">
-    <div class="ornament">✧ ✦ ✧</div>
-    <h2>Welcome to RavenTalk</h2>
-    <p>
-      A place where imagination has no limits.
-      Create unforgettable characters, build entire worlds,
-      and bring your stories to life.
-    </p>
-    <button class="primary" onclick="showPage('create')">
-      Begin Creating ✦
-    </button>
+    <h2>Enter Your World</h2>
+    <p>A place for your characters, stories, and imagination.</p>
+    <p>Create characters. Build worlds. Bring your stories to life.</p>
   </div>
 
   <div class="panel">
-    <h3>✧ Your Creative Universe</h3>
-    <p class="small">Your creations are saved in this browser on this device.</p>
-    <p id="homeCounts">Characters: 0 · Worlds: 0</p>
+    <h2>Your RavenTalk Library</h2>
+    <div class="cards">
+      <div class="item">
+        <h3>Characters</h3>
+        <p id="characterCount">0 characters created</p>
+        <button class="primary" onclick="showPage('characters')">View Characters</button>
+      </div>
+      <div class="item">
+        <h3>Worlds</h3>
+        <p id="worldCount">0 worlds created</p>
+        <button class="primary" onclick="showPage('worlds')">View Worlds</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Personalize RavenTalk</h2>
+    <p>Choose an image from your phone to use as your RavenTalk background.</p>
+    <label for="wallpaperInput">Upload your background image</label>
+    <input id="wallpaperInput" type="file" accept="image/*">
+    <img id="wallpaperPreview" class="wallpaper-preview" alt="Wallpaper preview">
+    <p class="small-note">Your selected wallpaper is saved in this browser on this device.</p>
+    <button class="primary" onclick="removeWallpaper()">Restore RavenTalk Background</button>
   </div>
 </section>
 
-<section id="characters" class="hidden">
-  <h2>✧ Your Characters</h2>
-  <p class="small">The people, personalities, and stories you've created.</p>
-  <div id="characterList"></div>
+<section id="characters" class="page">
+  <h2>Your Characters</h2>
+  <div id="characterList" class="cards"></div>
+  <div class="divider"></div>
+  <button class="primary" onclick="showPage('create')">Create a Character</button>
 </section>
 
-<section id="worlds" class="hidden">
-  <h2>✧ Your Worlds</h2>
-  <p class="small">Build places where your stories can unfold.</p>
-  <div id="worldList"></div>
+<section id="worlds" class="page">
+  <h2>Your Worlds</h2>
+  <div id="worldList" class="cards"></div>
+  <div class="divider"></div>
+  <button class="primary" onclick="showPage('create')">Create a World</button>
 </section>
 
-<section id="create" class="hidden">
-  <h2>✧ Create Something New</h2>
+<section id="create" class="page">
+  <h2>Create Something New</h2>
 
   <div class="panel">
-    <h3>Create a Character</h3>
-
+    <h3>Character Creation</h3>
     <form id="characterForm">
-      <label for="characterName">Character name</label>
-      <input id="characterName" required placeholder="Enter a name">
+      <div>
+        <label for="characterName">Character Name</label>
+        <input id="characterName" required placeholder="Enter character name">
+      </div>
 
-      <label for="characterAppearance">Appearance</label>
-      <textarea id="characterAppearance" placeholder="Describe their appearance..."></textarea>
+      <div>
+        <label for="characterAppearance">Appearance</label>
+        <textarea id="characterAppearance" placeholder="Describe their appearance..."></textarea>
+      </div>
 
-      <label for="characterPersonality">Personality</label>
-      <textarea id="characterPersonality" placeholder="Describe their personality..."></textarea>
+      <div>
+        <label for="characterPersonality">Personality</label>
+        <textarea id="characterPersonality" placeholder="Describe their personality..."></textarea>
+      </div>
 
-      <label for="characterBackstory">Backstory</label>
-      <textarea id="characterBackstory" placeholder="Tell their story..."></textarea>
+      <div>
+        <label for="characterBackstory">Backstory</label>
+        <textarea id="characterBackstory" placeholder="Where did they come from? What is their history?"></textarea>
+      </div>
 
-      <button class="primary" type="submit">Save Character ✦</button>
+      <button class="primary" type="submit">Save Character</button>
     </form>
   </div>
 
   <div class="panel">
-    <h3>Create a World</h3>
-
+    <h3>World Creation</h3>
     <form id="worldForm">
-      <label for="worldName">World name</label>
-      <input id="worldName" required placeholder="Name your world">
+      <div>
+        <label for="worldName">World Name</label>
+        <input id="worldName" required placeholder="Name your world">
+      </div>
 
-      <label for="worldDescription">Description</label>
-      <textarea id="worldDescription" placeholder="What is this world like?"></textarea>
+      <div>
+        <label for="worldDescription">Description</label>
+        <textarea id="worldDescription" placeholder="Describe the world..."></textarea>
+      </div>
 
-      <label for="worldLore">History and lore</label>
-      <textarea id="worldLore" placeholder="Describe its history, people, places, and secrets..."></textarea>
+      <div>
+        <label for="worldLore">Lore and History</label>
+        <textarea id="worldLore" placeholder="History, cultures, factions, legends, locations..."></textarea>
+      </div>
 
-      <button class="primary" type="submit">Save World ✦</button>
+      <button class="primary" type="submit">Save World</button>
     </form>
   </div>
 </section>
@@ -398,191 +506,285 @@ footer{
 </main>
 
 <footer>
-  RAVENTALK ✦
-  <p>CREATE · IMAGINE · EXPLORE</p>
+  RAVENTALK ✦ CREATE YOUR OWN REALITY
 </footer>
 
 <script>
-const CHARACTER_KEY = "unboundCharacters";
-const WORLD_KEY = "unboundWorlds";
+const CHARACTER_KEY = 'unboundCharacters';
+const WORLD_KEY = 'unboundWorlds';
+const DB_NAME = 'RavenTalkStorage';
+const STORE_NAME = 'settings';
+
+let characters = loadData(CHARACTER_KEY);
+let worlds = loadData(WORLD_KEY);
 
 function loadData(key){
   try{
-    const saved = localStorage.getItem(key);
-    const parsed = saved ? JSON.parse(saved) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
   }catch(error){
     return [];
   }
 }
 
-function saveData(key,data){
-  localStorage.setItem(key,JSON.stringify(data));
-}
-
-function showPage(page){
-  document.querySelectorAll("main section").forEach(section=>{
-    section.classList.add("hidden");
-  });
-
-  const selected = document.getElementById(page);
-  if(selected) selected.classList.remove("hidden");
-
-  document.querySelectorAll("nav button").forEach(button=>{
-    button.classList.toggle("active",button.dataset.page===page);
-  });
-
+function saveData(){
+  localStorage.setItem(CHARACTER_KEY,JSON.stringify(characters));
+  localStorage.setItem(WORLD_KEY,JSON.stringify(worlds));
   renderAll();
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
+function showPage(pageId,button){
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
   });
-});
 
-function makeText(tag,value,className){
-  const element = document.createElement(tag);
-  if(className) element.className = className;
-  element.textContent = value || "";
-  return element;
+  const page = document.getElementById(pageId);
+  if(page) page.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.classList.remove('active');
+  });
+
+  if(button){
+    button.classList.add('active');
+  }else{
+    const matching = [...document.querySelectorAll('nav button')]
+      .find(btn=>btn.getAttribute('onclick')?.includes("'" + pageId + "'"));
+    if(matching) matching.classList.add('active');
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderAll();
 }
 
-function addField(parent,label,value){
-  const line = document.createElement("p");
-  const heading = document.createElement("strong");
-  heading.textContent = label + ": ";
-  line.appendChild(heading);
-  line.appendChild(document.createTextNode(value || "Not added"));
-  parent.appendChild(line);
+document.getElementById('characterForm').addEventListener('submit',function(event){
+  event.preventDefault();
+
+  const character = {
+    id:Date.now(),
+    name:document.getElementById('characterName').value.trim(),
+    appearance:document.getElementById('characterAppearance').value.trim(),
+    personality:document.getElementById('characterPersonality').value.trim(),
+    backstory:document.getElementById('characterBackstory').value.trim()
+  };
+
+  if(!character.name) return;
+
+  characters.push(character);
+  saveData();
+  this.reset();
+  showPage('characters');
+});
+
+document.getElementById('worldForm').addEventListener('submit',function(event){
+  event.preventDefault();
+
+  const world = {
+    id:Date.now(),
+    name:document.getElementById('worldName').value.trim(),
+    description:document.getElementById('worldDescription').value.trim(),
+    lore:document.getElementById('worldLore').value.trim()
+  };
+
+  if(!world.name) return;
+
+  worlds.push(world);
+  saveData();
+  this.reset();
+  showPage('worlds');
+});
+
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,char=>{
+    return {
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char];
+  });
 }
 
 function renderCharacters(){
-  const list = document.getElementById("characterList");
-  list.replaceChildren();
-
-  const characters = loadData(CHARACTER_KEY);
+  const container = document.getElementById('characterList');
 
   if(!characters.length){
-    list.appendChild(makeText("div","Your characters will appear here. ✧","empty"));
+    container.innerHTML='<div class="empty">Your characters will appear here.</div>';
     return;
   }
 
-  characters.forEach((character,index)=>{
-    const card = document.createElement("div");
-    card.className = "item";
-
-    card.appendChild(makeText("h3","✦ " + (character.name || "Unnamed Character")));
-    addField(card,"Appearance",character.appearance);
-    addField(card,"Personality",character.personality);
-    addField(card,"Backstory",character.backstory);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const remove = makeText("button","Delete Character","delete");
-    remove.type = "button";
-    remove.addEventListener("click",()=>{
-      if(confirm("Delete this character?")){
-        const updated = loadData(CHARACTER_KEY);
-        updated.splice(index,1);
-        saveData(CHARACTER_KEY,updated);
-        renderAll();
-      }
-    });
-
-    actions.appendChild(remove);
-    card.appendChild(actions);
-    list.appendChild(card);
-  });
+  container.innerHTML=characters.map(character=>`
+    <article class="item">
+      <h3>${escapeHTML(character.name)}</h3>
+      <p><strong>Appearance:</strong><br>${escapeHTML(character.appearance || 'Not provided')}</p>
+      <p><strong>Personality:</strong><br>${escapeHTML(character.personality || 'Not provided')}</p>
+      <p><strong>Backstory:</strong><br>${escapeHTML(character.backstory || 'Not provided')}</p>
+      <div class="item-actions">
+        <button class="danger" onclick="deleteCharacter(${Number(character.id)})">Delete</button>
+      </div>
+    </article>
+  `).join('');
 }
 
 function renderWorlds(){
-  const list = document.getElementById("worldList");
-  list.replaceChildren();
-
-  const worlds = loadData(WORLD_KEY);
+  const container = document.getElementById('worldList');
 
   if(!worlds.length){
-    list.appendChild(makeText("div","Your worlds will appear here. ✧","empty"));
+    container.innerHTML='<div class="empty">Your worlds will appear here.</div>';
     return;
   }
 
-  worlds.forEach((world,index)=>{
-    const card = document.createElement("div");
-    card.className = "item";
-
-    card.appendChild(makeText("h3","✦ " + (world.name || "Unnamed World")));
-    addField(card,"Description",world.description);
-    addField(card,"History and lore",world.lore);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-
-    const remove = makeText("button","Delete World","delete");
-    remove.type = "button";
-    remove.addEventListener("click",()=>{
-      if(confirm("Delete this world?")){
-        const updated = loadData(WORLD_KEY);
-        updated.splice(index,1);
-        saveData(WORLD_KEY,updated);
-        renderAll();
-      }
-    });
-
-    actions.appendChild(remove);
-    card.appendChild(actions);
-    list.appendChild(card);
-  });
+  container.innerHTML=worlds.map(world=>`
+    <article class="item">
+      <h3>${escapeHTML(world.name)}</h3>
+      <p><strong>Description:</strong><br>${escapeHTML(world.description || 'Not provided')}</p>
+      <p><strong>Lore and History:</strong><br>${escapeHTML(world.lore || 'Not provided')}</p>
+      <div class="item-actions">
+        <button class="danger" onclick="deleteWorld(${Number(world.id)})">Delete</button>
+      </div>
+    </article>
+  `).join('');
 }
 
-document.getElementById("characterForm").addEventListener("submit",event=>{
-  event.preventDefault();
+function deleteCharacter(id){
+  if(!confirm('Delete this character?')) return;
+  characters=characters.filter(character=>Number(character.id)!==id);
+  saveData();
+}
 
-  const characters = loadData(CHARACTER_KEY);
+function deleteWorld(id){
+  if(!confirm('Delete this world?')) return;
+  worlds=worlds.filter(world=>Number(world.id)!==id);
+  saveData();
+}
 
-  characters.push({
-    name:document.getElementById("characterName").value.trim(),
-    appearance:document.getElementById("characterAppearance").value.trim(),
-    personality:document.getElementById("characterPersonality").value.trim(),
-    backstory:document.getElementById("characterBackstory").value.trim()
-  });
+function renderCounts(){
+  document.getElementById('characterCount').textContent=
+    characters.length + (characters.length===1?' character created':' characters created');
 
-  saveData(CHARACTER_KEY,characters);
-  event.target.reset();
-  alert("Your character has been saved! ✧");
-  showPage("characters");
-});
-
-document.getElementById("worldForm").addEventListener("submit",event=>{
-  event.preventDefault();
-
-  const worlds = loadData(WORLD_KEY);
-
-  worlds.push({
-    name:document.getElementById("worldName").value.trim(),
-    description:document.getElementById("worldDescription").value.trim(),
-    lore:document.getElementById("worldLore").value.trim()
-  });
-
-  saveData(WORLD_KEY,worlds);
-  event.target.reset();
-  alert("Your world has been saved! ✧");
-  showPage("worlds");
-});
+  document.getElementById('worldCount').textContent=
+    worlds.length + (worlds.length===1?' world created':' worlds created');
+}
 
 function renderAll(){
   renderCharacters();
   renderWorlds();
+  renderCounts();
+}
 
-  const characters = loadData(CHARACTER_KEY);
-  const worlds = loadData(WORLD_KEY);
+/* IndexedDB wallpaper storage */
+function openWallpaperDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
 
-  document.getElementById("homeCounts").textContent =
-    "Characters: " + characters.length + " · Worlds: " + worlds.length;
+    request.onupgradeneeded=()=>{
+      const db=request.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)){
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+async function saveWallpaper(blob){
+  const db=await openWallpaperDB();
+
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(STORE_NAME,'readwrite');
+    transaction.objectStore(STORE_NAME).put(blob,'wallpaper');
+    transaction.oncomplete=()=>resolve();
+    transaction.onerror=()=>reject(transaction.error);
+  });
+}
+
+async function getWallpaper(){
+  const db=await openWallpaperDB();
+
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(STORE_NAME,'readonly');
+    const request=transaction.objectStore(STORE_NAME).get('wallpaper');
+    request.onsuccess=()=>resolve(request.result || null);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+async function clearWallpaper(){
+  const db=await openWallpaperDB();
+
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(STORE_NAME,'readwrite');
+    transaction.objectStore(STORE_NAME).delete('wallpaper');
+    transaction.oncomplete=()=>resolve();
+    transaction.onerror=()=>reject(transaction.error);
+  });
+}
+
+let wallpaperURL=null;
+
+function displayWallpaper(blob){
+  if(wallpaperURL){
+    URL.revokeObjectURL(wallpaperURL);
+    wallpaperURL=null;
+  }
+
+  const preview=document.getElementById('wallpaperPreview');
+
+  if(blob){
+    wallpaperURL=URL.createObjectURL(blob);
+    document.body.style.backgroundImage=
+      `linear-gradient(rgba(5,3,8,.25),rgba(5,3,8,.35)),url("${wallpaperURL}")`;
+    preview.src=wallpaperURL;
+    preview.style.display='block';
+  }else{
+    document.body.style.backgroundImage=
+      "linear-gradient(rgba(5,3,8,.25),rgba(5,3,8,.35)),url('raven-glitter.png')";
+    preview.removeAttribute('src');
+    preview.style.display='none';
+  }
+}
+
+document.getElementById('wallpaperInput').addEventListener('change',async function(){
+  const file=this.files && this.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')){
+    alert('Please choose an image file.');
+    return;
+  }
+
+  try{
+    await saveWallpaper(file);
+    displayWallpaper(file);
+  }catch(error){
+    alert('The wallpaper could not be saved in this browser.');
+  }
+});
+
+async function removeWallpaper(){
+  try{
+    await clearWallpaper();
+    displayWallpaper(null);
+    document.getElementById('wallpaperInput').value='';
+  }catch(error){
+    alert('The wallpaper could not be removed.');
+  }
+}
+
+async function restoreWallpaper(){
+  try{
+    const saved=await getWallpaper();
+    if(saved) displayWallpaper(saved);
+  }catch(error){
+    console.log('No saved wallpaper found.');
+  }
 }
 
 renderAll();
+restoreWallpaper();
 </script>
 
 </body>
